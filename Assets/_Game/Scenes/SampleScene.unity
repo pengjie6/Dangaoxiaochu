@@ -3771,7 +3771,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2220625305320670235, guid: 590c0561156c3394a8cf3c487b0d4cc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 138
+      value: 53
       objectReference: {fileID: 0}
     - target: {fileID: 3639414679521888923, guid: 590c0561156c3394a8cf3c487b0d4cc2, type: 3}
       propertyPath: m_Pivot.x

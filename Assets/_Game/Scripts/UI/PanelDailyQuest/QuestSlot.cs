@@ -59,7 +59,7 @@ public class QuestSlot : MonoBehaviour
                 txtName.text = "观看 " + questRequire.ToString() + " 次广告";
                 break;
             case QuestType.CompleteCake:
-                txtName.text = "完成 " + questRequire.ToString() + " 个色块";
+                txtName.text = "拾起 " + questRequire.ToString() + " 片花瓣";
                 break;
             case QuestType.UseBooster:
                 txtName.text = "使用 " + questRequire.ToString() + " 个道具";

@@ -31,7 +31,7 @@ public class ConstantValue
     public static string STR_FURNITURE = "家具";
     public static string STR_EXP = "经验";
     public static string STR_POINT = "分";
-    public static string STR_ShowX2BoosterAds = "完成色块可获得双倍收益";
+    public static string STR_ShowX2BoosterAds = "拾起花瓣可获得双倍花露";
     public static string STR_ShowCoinBoosterAds = "额外获得 100 金币";
 
     // VECTOR3

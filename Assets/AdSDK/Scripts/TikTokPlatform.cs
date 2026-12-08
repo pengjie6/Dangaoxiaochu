@@ -861,7 +861,7 @@ public class TikTokPlatform : IAdPlatform
         // 通用分享
         JsonData shareJson = new JsonData();
         shareJson["channel"] = "video";
-        shareJson["title"] = "同色相消缤纷奇遇｜一起来把同色块消个痛快吧";
+        shareJson["title"] = "花间闲拾晚风｜一起来把花瓣拾个痛快吧";
         shareJson["extra"] = new JsonData();
         shareJson["extra"]["videoPath"] = "/xxx/xxx.mp4";//录屏分享的话，路径是 OnRecordComplete 拿到的路径
         JsonData videoTopics = new JsonData();

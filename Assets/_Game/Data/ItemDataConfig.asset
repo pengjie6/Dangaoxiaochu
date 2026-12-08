@@ -15,14 +15,14 @@ MonoBehaviour:
   itemDataCFs:
   - title: 消色锤
     itemType: 4
-    description: 选择一个色盘，清除上面的色块
+    description: 选一只花盘，扫落上面的花瓣
   - title: 补色瓶
     itemType: 7
-    description: 选择一个色盘，注满上面的色块
+    description: 选一只花盘，催开上面的花苞
   - title: 换色卡
     itemType: 5
-    description: 获得一套新的可放置色块
+    description: 采得一套新的花瓣
   - title: 超级消色锤
     itemType: 8
-    description: 选择一个色盘，清除上面的色块
+    description: 选一只花盘，扫落上面的花瓣
   rewardOnLevelUp: 040000000700000005000000ffffffff020000000200000002000000

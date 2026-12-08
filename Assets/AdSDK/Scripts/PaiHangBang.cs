@@ -217,8 +217,8 @@ public class PaiHangBang : MonoBehaviour
             // 构建分享参数
             JsonData shareData = new JsonData()
             {
-                ["title"] = "同色相消缤纷奇遇｜同色叠满就消，越玩越解压",
-                ["content"] = "我在《同色相消缤纷奇遇》里把同色块叠满一盘，缤纷消不停，快来看看你能过几关！",
+                ["title"] = "花间闲拾晚风｜花瓣落满花盘，暮色里慢慢拾趣",
+                ["content"] = "我在《花间闲拾晚风》里把花瓣拾满花盘，晚风一吹就落花，来看看你能拾到第几关！",
                 ["imageUrl"] = "", // 分享图片URL
                 ["shareType"] = 0 // 分享类型：0-图文分享
             };
