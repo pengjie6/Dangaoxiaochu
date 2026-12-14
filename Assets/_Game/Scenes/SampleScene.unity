@@ -2213,7 +2213,7 @@ PrefabInstance:
     - target: {fileID: 2355152399712804049, guid: 45c5541ea8cbd194f8138524693fa094, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 8f755204732cc69489fa1dd4498e66e7, type: 3}
+      objectReference: {fileID: 21300000, guid: fb6983d08b9027e4b86ea912dc49e753, type: 3}
     - target: {fileID: 8793823573447025109, guid: 45c5541ea8cbd194f8138524693fa094, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
