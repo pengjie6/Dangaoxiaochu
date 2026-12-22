@@ -1,0 +1,107 @@
+挑战连续关卡 - 换皮变更记录（2026-12-21）
+==================================================
+
+分支校验：git branch --show-current = 挑战连续关卡（通过）
+Git 写操作：未执行任何 git 写命令；未提交、未推送 git。
+备份目录：_Backup/挑战连续关卡_换皮前_20261221_160634/
+  （Assets/ 与 ProjectSettings/ 已备份；Library/Temp/Logs/obj/UserSettings 按要求排除）
+
+一、美术重绘（同名同尺寸覆盖）
+- Assets/_Game/Sprites：实际清点 159 张 png（用户清单写 158 张）
+  - 根目录 9 张（含 Cake-Title、应用图标、Card_Frame_Legend、Frame、gradient_tex、6、Line、Plate、SmallIcon）
+  - Cake 11 张（用户清单写 10 张，实际含 Plate.PNG）
+  - Decoration 15 张；NewCake 14 张；NewUI 110 张
+- Assets/Icons/Texture：26 张 png
+- Assets/_Game/Model：6 张贴图（5 份 restaurantbits_texture.png + tex_all.png）
+- Assets/AdSDK/Resources 白名单 UI：10 张（logo、ui_button_blue、ui_button_brown、ui_coin、
+  ui_upgrades_frame、侧边栏底板、按钮、领取按钮、Tip_NoAd、侧边栏 (2)）
+- 合计重绘 212 张；尺寸逐一与备份对比，除 obj 目录（备份按要求排除）外全部一致，
+  obj/restaurantbits_texture.png 仍为 1024x1024。
+- 新视觉：明亮卡通甜品烘焙乐园，草莓粉/奶油白/焦糖橙/薄荷绿 + 深棕粗描边；
+  蛋糕碎片保留原 alpha 轮廓，避免影响拼合判定；界面改为糖果纸卡 + 粗描边圆角按钮，
+  与旧花植/晚粉色系及现有分支 UI 明显区分。
+- 广告标识：Banner ads、NoAds、Icon_ads、Tip_NoAd、按钮.png、领取按钮.png 均带醒目
+  「广告 / 免广告 / 广告领取」橙底深棕描边徽标。
+- 追加修正（16:26 反馈）：按钮/小图标上的斜纹糖纸已去除——button_texture 不再画斜纹，
+  改为干净渐变 + 少量糖点；icon_texture 改为干净渐变底；candy_bg 斜纹仅在 >=512px 大图保留；
+  Bottom_active / Bottom_inactive 归类为按钮统一处理。相关按钮与图标已重新生成。
+- 追加修正（16:31 反馈）：整体文字可读性增强——Logo_HUD / Cake-Title / AdSDK logo 的
+  「挑战连续关卡」标题字号加大、描边加粗，副标题「甜品乐园大闯关」同步放大；
+  Demo 场景标题加大加粗；按钮渐变底部加深（粉/橙/薄荷/天蓝/柠檬各深一档），
+  提升白色 UI 文字叠加时的对比度。相关图片已重新生成，尺寸不变。
+- 追加修正（16:41 反馈，用户授权后）：主界面发虚的字主要来自 Assets/Resources/UI 下 prefab
+  的白/黄字压浅色糖牌。经用户明确授权，仅改文字颜色与字号（不动结构/文案/逻辑）：
+  - 浅色文字统一改为深棕 #3B2A20（UI.Text 的 m_Color、TMP 的 m_fontColor/m_fontColor32）
+  - 描边/阴影改为奶油白 #FFF4E6；小于 30 的 UI 字号提升到 32
+  - 覆盖 Assets/_Game 下场景/预制体 18 个 + Assets/Resources/UI 下 22 个，共 40 个文件
+  - 复核：这 40 个文件相对 HEAD 的非颜色/字号/文本字段差异为 0。
+  - 注意：Resources UI 里的旧文案（花间/花瓣等）按“不动文案”的授权边界仍保留。
+- 追加修正（16:55 反馈）：主界面胶囊按钮 `Button_Play.png` 看起来像贴上去的，原因是硬描边 +
+  白色高亮带 + 外层深色胶囊形成双层边框。已改为无描边、无高亮带的纯色渐变小药丸
+  （草莓粉→深粉），保留原 alpha 轮廓与尺寸，直接融入外层深色胶囊。仅此一张按钮图变更。
+- 追加修正（16:59 反馈）：关闭按钮缺 X。已给 `NewUI/Ingame/exit.png`（PanelBakery 用）和
+  `NewUI/Popup/Close.png` 加上深棕粗 X + 奶油白描边，薄荷绿底，尺寸/alpha 不变。
+- 追加修正（17:03 反馈）：
+  1) 广告标识：`AdSDK/Resources/按钮.png` 被用于「前往侧边栏」教程按钮，之前误加了「广告」
+     徽标，现已移除；`ui_coin.png`（广告弹窗在用）改为金币 + 醒目「广告」徽标；
+     `领取按钮.png` 保留「广告领取 + 广告」双重标识。
+  2) 文字可读性：AdSDK/Resources 的 AdConfirm、AdSliderBar、AdSliderBar_Hor、
+     cebianPanel 四个 prefab 中，浅色文字改深棕 #3B2A20，字号按 1.25 倍提升（上限 80），
+     仅改颜色/字号，非颜色/字号/文本字段差异为 0。
+  3) 教程弹窗两行长指令放大到 50 后因文本框宽度不足换行被裁切，视觉上像“字没了”，
+     已恢复为原字号 40（颜色仍为深棕），不再换行裁切。
+  4) 教程弹窗标题「侧边栏」被面板顶边遮挡，已将该标题 RectTransform 的 Y 从 -70 上移到 -30，
+     仅调整位置，不改结构与文案。
+- 追加修正（17:14 反馈）：为整理布局，把此前放大的文字字号全部恢复到原始值（仅保留深棕颜色），
+  教程标题 Y 从 -30 微调为 -50；广告徽标整体放大（字体系数 0.16→0.20、徽标更宽更高），
+  ui_coin / 领取按钮 / Tip_NoAd / Banner ads / NoAds / Icon_ads 的广告标识更醒目。
+- 追加修正（17:19 反馈）：按截图要求把广告标识从金币图标移到「确认」按钮：
+  - `ui_coin.png` 去掉广告徽标，恢复干净金币图标。
+  - 新建 `Assets/_Game/Sprites/NewUI/Button/Button_yellow_ad.png`（+ .meta，独立 guid），
+    在原黄色按钮上叠加醒目「广告」徽标。
+  - `AdConfirm.prefab` 中 btn_confirm 的 m_Sprite 指向改为新图；原 `Button_yellow.png`
+    保持不变（设置界面的确认按钮不受影响）。
+- 追加修正（17:51 反馈）：弹窗背景 `NewUI/Popup/Popup.png` 等面板类图片内部原本撒了糖点/三角，
+  视觉上压在文字和按钮上、有“遮挡感”。已去掉面板内部的装饰碎屑，只保留糖果纸卡边框与内框，
+  卡片中央保持干净；广告标仍留在确认按钮上，不受影响。
+- 追加修正（17:59 反馈）：确认按钮上的「看广告」小图标（vd (2).png，豁免图不改）通过
+  AdConfirm.prefab 的 RectTransform 放大——LocalScale 0.2 → 0.27 → 0.42（用户反馈仍小后继续放大），
+  同时 X 从 -105 微调到 -110，避免与「确认」文字重叠。图片本身未改。
+- 追加修正（18:38 反馈）：教程弹窗标题「侧边栏」仍被卡片边缘遮挡，根因是它在父节点的
+  m_Children 列表中排第一（最先渲染、最底层），被后绘制的卡片盖住。已把标题节点
+  （fileID 6085170033539385558）移到 m_Children 末尾，使其最后渲染、位于最上层，
+  文字不再被遮挡；标题位置/字号/文案均未改。
+
+二、材质颜色
+- Assets/_Game/Material 实际 14 个 mat（用户清单写 17 个），全部只替换 _BaseColor / _Color 的 RGB，
+  alpha、shader、结构及其余属性未改；git 基线对比确认非颜色差异为 0。
+
+三、文案与配置
+- 已替换场景/预制体 m_Text / m_text，共 6 个文件：
+  ExpEffectCake、StreakEffect、QuestSlot、TrophyTop、BoosterPack、NavBarItem。
+  映射按整句优先：+10 花露→+10 糖霜；+10 花瓣连击→+10 奶油连击；
+  通关暮色花园关→通关甜品乐园关；拾花人·晚棠→甜品师·小莓；
+  一把花籽→一把糖粒；花间小憩→甜品小屋。
+  数字、$2.99、100/200、升级/拾取/使用中/去除广告/看广告领奖励等保留原样。
+- SampleScene 与 Prefabs 非文本行差异为 0（场景/预制体结构未动）。
+- ProjectSettings productName = 挑战连续关卡（Unicode 转义）；metroPackageName = lianxu-guanka。
+- project.config.json projectname = 挑战连续关卡。
+- 全部 .cs、fbx、音频、字体、.meta guid 未改；第三方目录未动；广告 AppId/广告位 ID 未动。
+
+四、验收结果与未决项
+- 图片尺寸一致：212/212（obj 1 张以原尺寸 1024x1024 确认）。
+- 禁止文件 diff：0（.cs / fbx / 字体 / 音频 / 第三方目录 / OPS / tt-minigame / game.json）。
+- 材质仅颜色变更：通过；场景/预制体结构零改动：通过；配置值：通过。
+- 旧词零残留：在允许修改的范围内通过，但全量扫描仍有以下残留，因用户明确禁止修改，
+  本次未处理（需另行授权才能做到严格零残留）：
+  1) Assets/AdSDK/Scripts/PaiHangBang.cs、TikTokPlatform.cs（分享文案含旧名/旧词）
+  2) Assets/Resources/UI/ 下 11 个 prefab（CheatPanel、PanelBakery、PanelDailyReward、
+     PanelHint、PanelLevelComplete、PanelPreAds、PanelQuickIAP、PanelSelectReward、
+     PanelSetting、PanelUsingItem 等，含「花瓣/花露/花间/晚风」）
+  3) Assets/_Game/Data/ItemDataConfig.asset（description 含「花瓣」）
+  4) Assets/_Game/Scripts/UI/PanelDailyQuest/QuestSlot.cs、Assets/_Game/Scripts/Utils/ConstantValue.cs
+  5) .workbuddy/memory、.workbuddy/uigen 与 Library 缓存中的历史记录（非游戏内容）
+- 编译 0 错误 / SampleScene 完整试玩：本环境未找到 Unity 编辑器可执行文件，未实际运行；
+  由于未改 .cs、未改场景/预制体结构、未改 shader，静态风险可控，但需在 Unity 中复核。
+
+未推送 git。
